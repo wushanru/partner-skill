@@ -1,4 +1,4 @@
-<sub>🌐 <b>中文</b> · <a href="README.en.md">English</a></sub>
+<sub>🌐 <b>中文</b> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a></sub>
 
 <div align="center">
 
@@ -7,11 +7,11 @@
 > 我的 Claude Code 和 Codex 天下第一好。
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-partner--skill-blueviolet)](SKILL.md)
-[![Version: 2.0.1](https://img.shields.io/badge/version-2.0.1-ef6f4f)](CHANGELOG.md)
+[![Version: 2.1.0](https://img.shields.io/badge/version-2.1.0-ef6f4f)](CHANGELOG.md)
 [![GitHub stars](https://img.shields.io/github/stars/LearnPrompt/partner-skill?style=flat-square&color=f5c542)](https://github.com/LearnPrompt/partner-skill/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**把 Claude Code 留给规划、审美和审查，把 Codex 留给实现、跑检查和收尾。v2.0.1 再把仓库级 Fable 规划变成有边界、可恢复、可审计的流程。**
+**把 Claude Code 留给规划、审美和审查，把 Codex 留给实现、跑检查和收尾。v2.1.0 新增零收费开源 Bark 手机推送，多模型协同完成、报错或卡审批时第一时间通知你。**
 
 [30 秒装上](#30-秒装上) · [Showcase](#showcase) · [一句话用起来](#一句话用起来) · [分宿主用法](#分宿主用法) · [成本压力模型](#成本压力模型) · [它解决什么](#它解决什么) · [安全边界](#安全边界) · [验证](#验证)
 
@@ -107,6 +107,17 @@ bash install.sh --target claude
 ```bash
 bash install.sh --configure --host codex --repo /path/to/project
 ```
+
+### 手机推送（免费开源 Bark，零收费软件）
+
+不想死盯屏幕等结果，也不想为通知功能买收费灵动岛软件？装好免费的 iOS [Bark](https://github.com/Finb/Bark) 后，直接发一句：
+
+```text
+搭子，接通知，我的 Bark 地址是 https://api.day.app/你的设备Key，默认只在完成、报错和需审批时推，23:00-08:30 夜间静默，装完发一条测试消息。
+```
+
+- **纯 Python 标准库零依赖**：自动备份并接入 Claude Code（`Stop` / `StopFailure` / `PermissionRequest`）与 Codex（`notify`，已有自定义配置绝不覆盖），内置密钥脱敏、防刷屏限流、3 次重试补发与 `--uninstall` 一键卸载，详见 [references/bark-notify.md](references/bark-notify.md)。
+- **可选免费开源灵动岛搭子**：想要 macOS 顶部刘海实时可视化监控，推荐搭配 MIT 开源免费的 [CodeIsland](https://github.com/wxtsky/CodeIsland)（原生支持 Bark / 飞书 / 钉钉 / 企微，支持离开电脑后才推送）。
 
 ## 分宿主用法
 
@@ -223,6 +234,7 @@ Claude 里跑 Codex Review 验收当前 diff，发现问题你来修。
 搭子，恢复上次任务，接着做。
 搭子，分工给 codex 后台跑，做完你全量验收。
 搭子，配置
+搭子，接通知
 搭子，试跑
 搭子，走完整协议，给我一个 PR 交付。
 这个结论有争议，找仲裁者盲解一遍再定。
@@ -276,6 +288,11 @@ references/goal-template.md      .partner/goal.md 目标文件模板（任务表
 references/fable5-principles.md  前沿模型提示词共同准则（why-forward、effort、checkpoint、resume）
 references/bounded-planning.md   仓库级 Claude 规划的输入契约、无工具执行边界、预算与恢复规则
 references/memory-protocol.md    收尾记忆协议（claude-mem / mem0 / auto-memory / rollout）
+references/bark-notify.md        「搭子，接通知」免费开源 Bark 推送说明（零收费软件、双端钩子、可选 CodeIsland）
+scripts/bark_notify.py           零依赖纯 Python Bark 推送总线（脱敏 / 限流 / 夜间静默 / 3 次重试与死信补发）
+scripts/claude_bark_hook.py      Claude Code Bark 钩子适配（Stop / StopFailure / PermissionRequest / 可选 SessionStart）
+scripts/codex_bark_notify.py     Codex CLI Bark 通知适配（agent-turn-complete）
+scripts/partner-bark-setup.py    Bark 推送安全安装/状态/测试/卸载器（自动备份、权限 0600、不覆盖已有 notify）
 scripts/showcase-cost-ledger.py  Rebuilds the showcase cost-pressure ledger
 scripts/check-readme-parity.py   检查中英文 README 章节和关键证据是否对齐
 scripts/check-skill-repo.sh      Publish readiness smoke check
@@ -298,6 +315,7 @@ tests/test_partner_setup_ui.py   本地 UI 状态、预览绑定与写入门单�
 tests/test_delegate_role.py      --role 注入与覆盖链单元测试
 tests/test_goal_sync.py          goal.md 并发写入单元测试（哈希不符即拒绝，证明无静默丢更新）
 tests/test_run_claude_plan.py    bounded planner 的输入、配置、预算、timeout、无 fallback 单元测试
+tests/test_bark_notify.py        Bark 推送脱敏、静默时段、安装备份、双端钩子干跑与卸载单元测试
 idea-king/SKILL.md               点子王：第一性原理拆解 + 对抗式审查（随 Partner 一起安装）
 idea-king/README.md              点子王独立说明与方法论致谢
 ```

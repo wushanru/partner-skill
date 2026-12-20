@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.1.0 (2026-12-20)
+
+### Free open-source Bark mobile notifications (`搭子，接通知`)
+
+- feat: add zero-dependency Python stdlib Bark notification bus (`scripts/bark_notify.py`), Claude Code hook adapter (`scripts/claude_bark_hook.py`), Codex CLI notify adapter (`scripts/codex_bark_notify.py`), and idempotent backup-first installer/uninstaller (`scripts/partner-bark-setup.py`)
+- feat: support secret redaction, per-(machine, job, stage) anti-spam rate limiting, quiet hours (routine completions become `passive`, errors/approvals stay `timeSensitive`), 3x retry + dead-letter replay, and three notification profiles (`standard` / `minimal` / `full`)
+- docs: add `references/bark-notify.md`, synchronized Japanese `README.ja.md`, and optional MIT open-source macOS notch companion recommendation (`wxtsky/CodeIsland`)
+- test: add `tests/test_bark_notify.py` covering URL parsing, secret redaction, quiet hours, backup-first installation, existing Codex `notify` preservation, Claude/Codex hook dry-runs, and clean uninstall
+
 ## Unreleased
 
 ### Direction B sandbox

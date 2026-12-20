@@ -1,4 +1,4 @@
-<sub>🌐 <a href="README.md">中文</a> · <b>English</b></sub>
+<sub>🌐 <a href="README.md">中文</a> · <b>English</b> · <a href="README.ja.md">日本語</a></sub>
 
 <div align="center">
 
@@ -7,11 +7,11 @@
 > My Claude Code and Codex are the best coding partners.
 
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-partner--skill-blueviolet)](SKILL.md)
-[![Version: 2.0.1](https://img.shields.io/badge/version-2.0.1-ef6f4f)](CHANGELOG.md)
+[![Version: 2.1.0](https://img.shields.io/badge/version-2.1.0-ef6f4f)](CHANGELOG.md)
 [![GitHub stars](https://img.shields.io/github/stars/LearnPrompt/partner-skill?style=flat-square&color=f5c542)](https://github.com/LearnPrompt/partner-skill/stargazers)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Use Claude Code for planning, UI taste, and review. Use Codex for implementation and checks. v2.0.1 also makes repository-scale Fable planning bounded, recoverable, and auditable.**
+**Use Claude Code for planning, UI taste, and review. Use Codex for implementation and checks. v2.1.0 adds zero-dependency free open-source Bark mobile alerts for multi-model completion, errors, and approval prompts.**
 
 [Install](#install) · [Showcase](#showcase) · [Use It](#use-it) · [Per-Host Usage](#per-host-usage) · [Cost Pressure Model](#cost-pressure-model) · [What It Solves](#what-it-solves) · [Safety](#safety) · [Verify](#verify)
 
@@ -108,6 +108,17 @@ Or open it directly from the repository:
 ```bash
 bash install.sh --configure --host codex --repo /path/to/project
 ```
+
+### Mobile Alerts (Free Open-Source Bark)
+
+Want instant iPhone / Apple Watch pushes when your multi-model run finishes, errors, or pauses for approval—without paying for a notch app? Install the free iOS [Bark](https://github.com/Finb/Bark) app and say:
+
+```text
+Partner, set up Bark notifications with https://api.day.app/YOUR_KEY (standard mode: done, error, approval; quiet hours 23:00-08:30) and send a test push.
+```
+
+- **Pure Python 3 stdlib, zero pip packages**: backs up and wires Claude Code (`Stop`, `StopFailure`, `PermissionRequest`) and Codex (`notify`, never clobbering an existing custom `notify`), with built-in secret redaction, rate limiting, 3x retry + dead-letter replay, and one-command `--uninstall`. See [references/bark-notify.md](references/bark-notify.md).
+- **Optional free open-source macOS notch companion**: pair with MIT-licensed [CodeIsland](https://github.com/wxtsky/CodeIsland) for Dynamic Island monitoring with native Bark / Lark / DingTalk / Slack / Telegram pushes.
 
 ## Per-Host Usage
 
@@ -223,6 +234,7 @@ Run Codex Review inside Claude Code, then Codex fixes the findings.
 Partner, resume the last task from .partner/ state.
 Partner, delegate the mechanical parts to Codex in the background, then full-review.
 搭子，配置
+搭子，接通知
 搭子，试跑
 Partner, run the full protocol and deliver a PR.
 This conclusion is contested — have the arbiter blind-solve it before we decide.
@@ -277,6 +289,11 @@ references/goal-template.md             Template for .partner/goal.md (task tabl
 references/fable5-principles.md         Shared frontier-model prompting rules (why-forward, effort, checkpoint, resume)
 references/bounded-planning.md          Input contract, tool-free boundary, budgets, and recovery for repository-scale Claude planning
 references/memory-protocol.md           Wrap-up memory protocol (claude-mem / mem0 / auto-memory / rollout)
+references/bark-notify.md               Free open-source Bark mobile notifications guide (zero paid apps, dual-host hooks, optional CodeIsland)
+scripts/bark_notify.py                  Zero-dependency Python Bark sender (redaction / rate limit / quiet hours / retry & dead-letter)
+scripts/claude_bark_hook.py             Claude Code Bark hook adapter (Stop / StopFailure / PermissionRequest / optional SessionStart)
+scripts/codex_bark_notify.py            Codex CLI Bark notify adapter (agent-turn-complete)
+scripts/partner-bark-setup.py           Safe Bark setup/status/test/uninstall CLI (auto-backup, mode 0600, preserves existing notify)
 scripts/showcase-cost-ledger.py         Rebuilds the showcase cost-pressure ledger
 scripts/check-readme-parity.py          Checks that Chinese and English READMEs stay aligned
 scripts/check-skill-repo.sh             Publish readiness smoke check
@@ -299,6 +316,7 @@ tests/test_partner_setup_ui.py          Local UI state, preview binding, and wri
 tests/test_delegate_role.py             Unit tests for --role injection and the override chain
 tests/test_goal_sync.py                 goal.md concurrency unit tests (stale-hash writes rejected, no silent lost update)
 tests/test_run_claude_plan.py           Bounded-planner input, config, budget, timeout, and no-fallback unit tests
+tests/test_bark_notify.py               Unit tests for Bark redaction, quiet hours, backup-first install, hook dry-runs, and uninstall
 idea-king/SKILL.md                      Idea King: first-principles decomposition + adversarial review (installs with Partner)
 idea-king/README.md                     Idea King standalone notes and methodology credits
 ```

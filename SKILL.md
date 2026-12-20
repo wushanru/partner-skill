@@ -1,8 +1,8 @@
 ---
 name: partner-skill
-version: 2.0.1
+version: 2.1.0
 description: |
-  搭子.skill / Partner — two-direction cost-split workflow between Claude Code and Codex. Direction A (Codex-driven): Codex orchestrates and implements; Claude Code plans (/goal), polishes UI/interaction, and runs final /codex:review in one reused session. Direction B (Claude-driven): Claude plans and splits the work, runs the idea-king adversarial gate, delegates to Codex background jobs, monitors, and full-reviews before accepting. Use on "搭子" / "双向搭子" / "搭子，恢复" (resume from .partner/), "搭子，配置" (first-run setup wizard), "搭子，试跑" (identity tryout report), 分工给 codex / 让 codex 做 / codex 后台跑 / Claude 计划 Codex 实现 / 让 Claude skip 做完, or any request to split coding work between Claude Code and Codex to save quota. Not for ordinary code review without Claude Code; do not trigger on the bare English word "partner" in unrelated contexts.
+  搭子.skill / Partner — two-direction cost-split workflow between Claude Code and Codex, plus zero-dependency free open-source Bark mobile notifications. Direction A (Codex-driven): Codex orchestrates and implements; Claude Code plans (/goal), polishes UI/interaction, and runs final /codex:review in one reused session. Direction B (Claude-driven): Claude plans and splits the work, runs the idea-king adversarial gate, delegates to Codex background jobs, monitors, and full-reviews before accepting. Use on "搭子" / "双向搭子" / "搭子，恢复" (resume from .partner/), "搭子，配置" (first-run setup wizard), "搭子，试跑" (identity tryout report), "搭子，接通知" / "搭子，配置 Bark" (free Bark mobile alerts for Claude Code & Codex), 分工给 codex / 让 codex 做 / codex 后台跑 / Claude 计划 Codex 实现 / 让 Claude skip 做完, or any request to split coding work between Claude Code and Codex to save quota. Not for ordinary code review without Claude Code; do not trigger on the bare English word "partner" in unrelated contexts.
 ---
 
 # 搭子.skill (Partner)
@@ -143,3 +143,12 @@ receipt from before this contract and will fail `validate-receipt.py`, which
 is the intended signal to regenerate it with the current `make-receipt.py`.
 
 Do not fabricate token savings. When exact token telemetry is unavailable, report verifiable behavior instead: same Claude Code session reused, no fresh `claude -p` session, bounded handoff used, checks passed.
+
+## Mobile Notifications (Free Open-Source Bark)
+
+On `"搭子，接通知"`, `"搭子，配置 Bark"`, or when the user wants iPhone / Apple Watch push alerts for multi-model tasks without paid desktop software, read `references/bark-notify.md` and run `python3 "$PARTNER_DIR/scripts/partner-bark-setup.py"`.
+
+- Uses pure Python 3 standard library + free open-source iOS Bark (supports official and self-hosted servers).
+- Automatically backs up `~/.claude/settings.json` and `~/.codex/config.toml` before edits, stores the device key at `~/.config/bark-notify/config.json` (`0600`), never prints raw keys, and never clobbers an existing custom Codex `notify`.
+- Supports three profiles (`standard` = done + error + approval, `minimal` = error + approval only, `full` = + session start), secret redaction, anti-spam rate limiting, quiet hours, and one-command `--uninstall`.
+- If the user also wants a free open-source macOS Dynamic Island dashboard, point them to MIT-licensed **CodeIsland** (`https://github.com/wxtsky/CodeIsland`).
